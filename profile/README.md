@@ -1,26 +1,16 @@
-<!-- VisionixAI README.md -->
+# VisionixAI
 
-<p align="center">
-  <img src="https://i.ibb.co/C3Ndnmsz/visionixai.png" alt="VisionixAI logo" >
-</p>
-<h1 align="center">VisionixAI</h1>
+Uses an existing CCTV camera as an occupancy sensor. The frame is split into a grid of zones, and when a zone has been empty for a few seconds it sends an OFF signal for that zone's lights and fans. When someone walks back in, it sends ON.
 
-<p align="center">
-  <strong>Zone-Based Computer Vision Automation</strong><br/>
-  <em>Smart actions through visual presence detection.</em>
-</p>
+Site: [visionix.sreecharandesu.in](https://visionix.sreecharandesu.in) · CLI: [`@visionix/cli`](https://www.npmjs.com/package/@visionix/cli) on npm
 
-<div align="center">
+| Repo | What's in it |
+|---|---|
+| [app](https://github.com/VisionixAI/app) | Node CLI (`visionix analyze video.mp4`) that runs the Python vision core and prints per-zone ON/OFF triggers |
+| [core-ml](https://github.com/VisionixAI/core-ml) | YOLOv8 person detection, grid manager and tracker, with a demo notebook |
+| [web](https://github.com/VisionixAI/web) | Next.js project site |
+| [docs](https://github.com/VisionixAI/docs) | Setup and usage docs |
 
-**VisionixAI** is a computer vision platform for detecting presence in room zones and triggering automated responses — no sensors, no hardware dependencies.
+**Stack:** Python, YOLOv8 (Ultralytics), OpenCV, Node.js CLI, Next.js.
 
-We divide any room into **grid-based zones**. When a zone is unoccupied for a few seconds, we signal to shut off lights, fans, or other devices. When a person enters, we power it back on.  
-
-All logic is controlled via a clean **CLI interface**, backed by AI vision models. Built for classrooms, offices, or any smart space.
-
-We are currently developing:  
-**CLI Tool** — stream video, detect zones, emit signals.  
-**Core CV Model** — YOLO/MediaPipe-based zone presence detector.  
-**API Layer** — for future integrations with apps, dashboards, and hardware.
-
-</div>
+**Status:** Built as a college academic project in 2025, now archived. The CLI works on recorded video and prints the ON/OFF signals. It never got as far as controlling real hardware.
